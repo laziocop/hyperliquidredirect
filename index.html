@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyperliquid | Migration Invite</title>
+    <!-- Importing high-end geometric sans-serif fonts matching the brand's layout -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        // Pre-emptively load fallback if the main logo fails to render
+        function handleLogoError() {
+            const img = document.getElementById('brandLogo');
+            const fallback = document.getElementById('fallbackLogo');
+            if (img) img.style.display = 'none';
+            if (fallback) fallback.style.display = 'flex';
+        }
+    </script>
+    
+    <style>
+        :root {
+            --bg-color: #000000;
+            --card-bg: #09090b;
+            --border-color: #1c1c1e;
+            --border-hover: #2c2c2e;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-tertiary: #52525b;
+            --accent-color: #ffffff;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Ambient subtle technical workspace grids */
+        .bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center center;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .bg-radial {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 15%, #000000 80%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .invite-card {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 350px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px 16px;
+            text-align: center;
+            transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+
+        .invite-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.012);
+        }
+
+        /* Brand Logo Container */
+        .logo-container {
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 44px;
+        }
+
+        .logo-img {
+            height: 100%;
+            width: 160px;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: contain;
+            background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNzkiIGhlaWdodD0iMjgiIHZpZXdCb3g9IjAgMCAxNzkgMjgiIGZpbGw9IiNGRkZGRkYiPgogIDxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF85NzVfMTIwOSkiPgogICAgPHBhdGggZD0iTTMxLjgwNTYgMTEuNzI3QzMxLjgzNDYgMTQuMzM4NCAzMS4yODgxIDE2LjgzMzcgMzAuMjE0NiAxOS4yMTc4QzI4LjY4MTYgMjIuNjEyNiAyNS4wMDYzIDI1LjM4ODUgMjEuNjUwMSAyMi40MzM3QzE4LjkxMyAyMC4wMjU0IDE4LjQwNTIgMTUuMTM2MyAxNC4zMDQ0IDE0LjQyMDZDOC44Nzg0NSAxMy43NjI5IDguNzQ3ODggMjAuMDU0NCA1LjIwMzE1IDIwLjc2NTNDMS4yNTIyIDIxLjU2ODEgLTAuMDU4MzMzOCAxNC45MjM1IC0wLjAwMDMwMjY2NCAxMS45MDU5QzAuMDU3NzI4NCA4Ljg4ODI4IDAuODYwNDkyIDQuNjQ3MTcgNC4yOTQgNC42NDcxN0M4LjI0NDk1IDQuNjQ3MTcgOC41MTA5MiAxMC42MjkyIDEzLjUyNTggMTAuMzA1MkMxOC40OTIzIDkuOTY2NjkgMTguNTc5MyAzLjc0Mjg1IDIxLjgyNDIgMS4wNzgyNkMyNC42MjQyIC0xLjIyMzY0IDI3LjkxNzUgMC40NjQwOTYgMjkuNTY2NSAzLjIzNTA4QzMxLjA5NDcgNS43OTgxMiAzMS43NjY5IDguODA2MDYgMzEuODAwNyAxMS43MjdIMzEuODA1NloiIGZpbGw9IiNGRkZGRkYiPjwvcGF0aD4KICAgIDxwYXRoIGQ9Ik00Ni43MDU0IDIxLjg3NzdWMS42ODI4Nkg0OC42MjA0VjEwLjQxNjVINjAuNDI5N1YxLjY4Mjg2SDYyLjMxNTdWMjEuODc3N0g2MC40Mjk3VjEyLjA0MTRINDguNjIwNFYyMS44Nzc3SDQ2LjcwNTRaIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+CiAgICA8cGF0aCBkPSJNNjcuMzE2IDI3Ljk5OTlMNjkuOTI3NCAyMS41MDA0TDY0LjI2OTQgNy45MjExNEg2Ni4yNDI1TDY5Ljk1NjUgMTcuMTE5MUM3MC4xNjkyIDE3LjY4IDcwLjQ2OTEgMTguNDI0OCA3MC44NTU5IDE5LjM1MzNDNzAuOTE0IDE5LjIxNzkgNzAuOTcyIDE5LjA2NzkgNzEuMDMgMTguOTAzNUM3MS4wODgxIDE4LjczOTEgNzEuMTQ2MSAxOC41ODkyIDcxLjIwNDEgMTguNDUzOEM3MS4zMjAyIDE4LjIwMjMgNzEuNDIxNyAxNy45NjU0IDcxLjUwODggMTcuNzQyOUM3MS41OTU4IDE3LjUyMDUgNzEuNjc4MSAxNy4zMDI4IDcxLjc1NTQgMTcuMDkwMUw3NS4yMzczIDcuOTIxMTRINzcuMTIzM0w2OS4yMDIxIDI3Ljk5OTlINjcuMzE2WiIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgPHBhdGggZD0iTTc5LjAzODMgMjguMDAwMVY3LjkyMTM1SDgwLjgzNzJWMTAuNDc0N0M4MS4zMDE1IDkuNjA0MjYgODEuOTczNyA4Ljg5MzM4IDgyLjg1MzggOC4zNDIwOEM4My43MzQgNy43OTA3OCA4NC43MTU2IDcuNTE1MTQgODUuNzk4OSA3LjUxNTE0Qzg3LjA5NDkgNy41MTUxNCA4OC4yMjE3IDcuODI5NDcgODkuMTc5MiA4LjQ1ODE0QzkwLjEzNjcgOS4wODY4MSA5MC44NzE4IDkuOTU3MjggOTEuMzg0NCAxMS4wNjk1QzkxLjg5NyAxMi4xODE4IDkyLjE1MzMgMTMuNDQ0IDkyLjE1MzMgMTQuODU2MUM5Mi4xNTMzIDE2LjI2ODIgOTEuODg3MyAxNy41NjQyIDkxLjM1NTQgMTguNjg2MUM5MC44MjM0IDE5LjgwODEgOTAuMDczOCAyMC42ODgyIDg5LjEwNjcgMjEuMzI2NUM4OC4xMzk1IDIxLjk2NDkgODcuMDM2OSAyMi4yODQgODUuNzk4OSAyMi4yODRDODQuNzU0MyAyMi4yODQgODMuNzkyIDIyLjAzMjYgODIuOTExOCAyMS41Mjk2QzgyLjAzMTcgMjEuMDI2NyA4MS4zNDAyIDIwLjI5MTYgODAuODM3MiAxOS4zMjQ1VjI4LjAwMDFINzkuMDM4M1pNODUuNTM3OCAyMC44MzMzQzg2LjQ4NTYgMjAuODMzMyA4Ny4zMjIyIDIwLjU4MTggODguMDQ3NiAyMC4wNzg5Qzg4Ljc3MyAxOS41NzU5IDg5LjMyOTEgMTguODc0NyA4OS43MTYgMTcuOTc1MkM5MC4xMDI5IDE3LjA3NTggOTAuMjk2MyAxNi4wMzYgOTAuMjk2MyAxNC44NTYxQzkwLjI5NjMgMTMuNjc2MSA5MC4wOTggMTIuNjk5MiA4OS43MDE1IDExLjgwOTRDODkuMzA0OSAxMC45MTk2IDg4Ljc0ODggMTAuMjI4MSA4OC4wMzMxIDkuNzM0ODNDODcuMzE3NCA5LjI0MTU2IDg2LjQ4NTYgOC45OTQ5MyA4NS41Mzc4IDguOTk0OTNDODQuNTg5OSA4Ljk5NDkzIDgzLjc4MjMgOS4yMzY3MyA4My4wNTY5IDkuNzIwMzJDODIuMzMxNSAxMC4yMDM5IDgxLjc2NTcgMTAuODkwNiA4MS4zNTk1IDExLjc4MDRDODAuOTUzMyAxMi42NzAyIDgwLjc1MDIgMTMuNjk1NCA4MC43NTAyIDE0Ljg1NjFDODAuNzUwMiAxNi4wMTY3IDgwLjk1MzMgMTcuMDc1OCA4MS4zNTk1IDE3Ljk3NTJDODEuNzY1NyAxOC44NzQ3IDgyLjMyNjcgMTkuNTc1OSA4My4wNDI0IDIwLjA3ODlDODMuNzU4MSAyMC41ODE4IDg0LjU4OTkgMjAuODMzMyA4NS41Mzc4IDIwLjgzMzNaIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+CiAgICA8cGF0aCBkPSJNMTAwLjc0MiAyMi4yODRDOTkuNDI2NyAyMi4yODQgOTguMjcwOSAyMS45OTM5IDk3LjI3NDcgMjEuNDEzNkM5Ni4yNzg1IDIwLjgzMzMgOTUuNTA0OCAxOS45ODIxIDk0Ljk1MzUgMTguODYwMkM5NC40MDIyIDE3LjczODMgOTQuMTI2NSAxNi4zOTM5IDk0LjEyNjUgMTQuODI3MUM5NC4xMjY1IDEzLjQzNDMgOTQuNDExOCAxMi4xODE4IDk0Ljk4MjUgMTEuMDY5NUM5NS41NTMxIDkuOTU3MjggOTYuMzMxNyA5LjA4NjgxIDk3LjMxODIgOC40NTgxNEM5OC4zMDQ4IDcuODI5NDcgOTkuNDA3NCA3LjUxNTE0IDEwMC42MjYgNy41MTUxNEMxMDEuOTQxIDcuNTE1MTQgMTAzLjA2MyA3LjgxNDk2IDEwMy45OTIgOC40MTQ2MkMxMDQuOTIgOS4wMTQyNyAxMDUuNjI2IDkuODYwNTYgMTA2LjExIDEwLjk1MzVDMTA2LjU5NCAxMi4wNDY0IDEwNi44MzUgMTMuMzE4MiAxMDYuODM1IDE0Ljc2OVYxNS4xNDYySDk1LjkyNTVDOTUuOTI1NSAxNi4zNDU1IDk2LjEyODYgMTcuMzcwOCA5Ni41MzQ4IDE4LjIyMTlDOTYuOTQxIDE5LjA3MyA5Ny41MTE3IDE5LjcyMSA5OC4yNDY3IDIwLjE2NTlDOTguOTgxOCAyMC42MTA4IDk5LjgyMzIgMjAuODMzMyAxMDAuNzcxIDIwLjgzMzNDMTAxLjg5MyAyMC44MzMzIDEwMi44MjYgMjAuNTY3MyAxMDMuNTcxIDIwLjAzNTNDMTA0LjMxNiAxOS41MDM0IDEwNC43NzUgMTguNzA1NSAxMDQuOTQ5IDE3LjY0MTZIMTA2Ljc0OEMxMDYuNjEzIDE4LjUzMTQgMTA2LjI5OSAxOS4zMjQ1IDEwNS44MDUgMjAuMDIwOEMxMDUuMzEyIDIwLjcxNzIgMTA0LjYzNSAyMS4yNjg1IDEwMy43NzQgMjEuNjc0N0MxMDIuOTEzIDIyLjA4MDkgMTAxLjkwMyAyMi4yODQgMTAwLjc0MiAyMi4yODRaTTEwNC45MiAxMy43ODI1QzEwNC45MDEgMTIuMzMxNyAxMDQuNTE0IDExLjE3MTEgMTAzLjc2IDEwLjMwMDZDMTAzLjAwNSA5LjQzMDE2IDEwMS45NjEgOC45OTQ5MyAxMDAuNjI2IDguOTk0OTNDOTkuMjkxMyA4Ljk5NDkzIDk4LjI2MTIgOS40NDQ2NyA5Ny40MTk4IDEwLjM0NDJDOTYuNTc4MyAxMS4yNDM2IDk2LjA5OTYgMTIuMzg5NyA5NS45ODM1IDEzLjc4MjVIMTA0LjkyWiIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgPHBhdGggZD0iTTEwOS42MTYgMjEuODc3OFY3LjkyMTM1SDExMS40MTVWMTAuNzA2OEMxMTEuODAyIDkuNzc4MzUgMTEyLjQwNiA5LjAxNDI3IDExMy4yMjggOC40MTQ2MkMxMTQuMDUgNy44MTQ5NiAxMTUuMDEzIDcuNTE1MTQgMTE2LjExNSA3LjUxNTE0QzExNi4zODYgNy41MTUxNCAxMTYuNjQ3IDcuNTM0NDggMTE2Ljg5OSA3LjU3MzE3VjkuMzE0MUMxMTYuNTcgOS4yNzU0MSAxMTYuMjggOS4yNTYwNyAxMTYuMDI4IDkuMjU2MDdDMTE1LjEgOS4yNTYwNyAxMTQuMjg3IDkuNDY0MDEgMTEzLjU5MSA5Ljg3OTlDMTEyLjg5NSAxMC4yOTU4IDExMi4zNTggMTAuODkwNiAxMTEuOTgxIDExLjY2NDRDMTExLjYwMyAxMi40MzgxIDExMS40MTUgMTMuMzM3NiAxMTEuNDE1IDE0LjM2MjhWMjEuODc3OEgxMDkuNjE2WiIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgPHBhdGggZD0iTTEyMS4zNjcgMjEuNDkxTDEyMS4yODUgMjEuODgyN0gxMTUuNTkzTDExNS42NzUgMjEuNDkxQzExNy4yNDcgMjEuMzIxNyAxMTcuODkgMjAuODcyIDExOC4xNDIgMTkuNjk2OUwxMjEuMzM4IDQuNjMyOTVDMTIxLjY3NyAzLjA5MDI5IDEyMS4xOTggMi44Mzg4MyAxMTkuNTczIDMuMTcyNTFMMTE5LjY1NSAyLjc4MDhMMTIzLjEzMiAxLjYwMDgzSDEyMy41MjRMMTE5LjY3OSAxOS42OTJDMTE5LjQyOCAyMC44NzIgMTE5Ljg0OSAyMS4zMTY5IDEyMS4zNjIgMjEuNDg2MUwxMjEuMzY3IDIxLjQ5MVoiIGZpbGw9IiNGRkZGRkYiPjwvcGF0aD4KICAgIDxwYXRoIGQ9Ik0xMjcuNzggMjEuNDkwOUwxMjcuNjk3IDIxLjg4MjZIMTIyLjAwNkwxMjIuMDg4IDIxLjQ5MDlDMTIzLjY1OSAyMS4zMjE2IDEyNC4zMDMgMjAuODcxOSAxMjQuNTU0IDE5LjY5NjdMMTI2LjQ4OCAxMC41MjNDMTI2LjgyNyA4Ljk1MTMgMTI2LjM3NyA4LjcyODg1IDEyNC43MjMgOS4wNjI1M0wxMjQuODA2IDguNjcwODJMMTI4LjI4MyA3LjQ5MDg1SDEyOC42NzRMMTI2LjA5MiAxOS42OTE5QzEyNS44NCAyMC44NzE5IDEyNi4yNjEgMjEuMzE2OCAxMjcuNzc1IDIxLjQ4NkwxMjcuNzggMjEuNDkwOVpNMTI4LjczMiAyLjQxNzk3QzEyOS40OTIgMi40MTc5NyAxMjkuOTk1IDMuMDA3OTUgMTI5LjkxMiAzLjc2MjM2QzEyOS44MDEgNC41MjE2IDEyOS4xMjkgNS4wODI1NiAxMjguMzk5IDUuMDgyNTZDMTI3LjYxNSA1LjA4MjU2IDEyNy4wNzggNC41MjE2IDEyNy4xOTQgMy43NjIzNkMxMjcuMjc3IDMuMDAzMTIgMTI3Ljk1NCAyLjQxNzk3IDEyOC43MzcgMi40MTc5N0gxMjguNzMyWiIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgPHBhdGggZD0iTTEzNy41ODIgMjUuOTI1NUwxMzkuMTQ0IDE4LjcxMDNDMTM4LjE2MiAyMC44NDI5IDEzNi4xMTcgMjIuMjk4NSAxMzMuOTU1IDIyLjI5ODVDMTMwLjQ3OCAyMi4yOTg1IDEyOC44NDggMTkuMDE0OSAxMjkuODg4IDE0LjEwNjVDMTMwLjYxOCAxMC41NDI0IDEzMy44MTUgNy40ODYwOCAxMzcuNjAxIDcuNDg2MDhDMTM5LjM0MiA3LjQ4NjA4IDE0MC43NjkgOC4yNjk1IDE0MS4zNTkgOS40MjA0NUwxNDIuNjc5IDcuNDg2MDhIMTQzLjA3MUwxMzkuMTI1IDI1LjkxNThDMTM4Ljg0NCAyNy4xNzggMTM5Ljg1NSAyNy40Mjk0IDE0MC44NjYgMjcuNTk4N0wxNDAuNzgzIDI3Ljk5MDRIMTM0LjI1TDEzNC4zMzIgMjcuNTk4N0MxMzYuMjEzIDI3LjQyOTQgMTM3LjMwNiAyNy4xNzggMTM3LjU4NyAyNS45MTU4TDEzNy41ODIgMjUuOTI1NVpNMTM0Ljg4NCAyMS4yNjM2QzEzNi42NzggMjEuMjYzNiAxMzguNDcyIDE5LjcyMSAxMzkuMzEzIDE3Ljg2ODhMMTQwLjQ5MyAxMi4zNDE0QzE0MC44MDMgMTAuMzQ5IDEzOS44NSA4LjI3NDM0IDEzNy4xMjcgOC4yNzQzNEMxMzQuNDA1IDguMjc0MzQgMTMyLjI3NyAxMC42Mjk0IDEzMS41NzYgMTQuMDc3NEMxMzAuNjc2IDE4LjMxMzcgMTMxLjkzOCAyMS4yNTg4IDEzNC44ODQgMjEuMjU4OFYyMS4yNjM2WiIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgPHBhdGggZD0iTTE2Mi41MzEgMjEuNDkwOUwxNjIuNDQ4IDIxLjg4MjZIMTU2Ljc1NkwxNTYuODM5IDIxLjQ5MDlDMTU4LjQxIDIxLjMyMTYgMTU5LjA1NCAyMC44NzE5IDE1OS4zMDUgMTkuNjk2N0wxNjEuMjM5IDEwLjUyM0MxNjEuNTc4IDguOTUxMyAxNjEuMTI4IDguNzI4ODUgMTU5LjQ3NCA5LjA2MjUzTDE1OS41NTYgOC42NzA4MkwxNjMuMDM0IDcuNDkwODVIMTYzLjQyNUwxNjAuODQzIDE5LjY5MTlDMTYwLjU5MSAyMC44NzE5IDE2MS4wMTIgMjEuMzE2OCAxNjIuNTI2IDIxLjQ4NkwxNjIuNTMxIDIxLjQ5MDlaTTE2My40ODMgMi40MTc5N0MxNjQuMjQyIDIuNDE3OTcgMTY0Ljc0NSAzLjAwNzk1IDE2NC42NjMgMy43NjIzNkMxNjQuNTUyIDQuNTIxNiAxNjMuODggNS4wODI1NiAxNjMuMTUgNS4wODI1NkMxNjIuMzY2IDUuMDgyNTYgMTYxLjgyOSA0LjUyMTYgMTYxLjk0NSAzLjc2MjM2QzE2Mi4wMjggMy4wMDMxMiAxNjIuNzA1IDIuNDE3OTcgMTYzLjQ4OCAyLjQxNzk3SDE2My40ODNaIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+CiAgICA8cGF0aCBkPSJNMTU0LjQ1IDE5LjY2MjhMMTU1Ljc0MSAxMy41MDE4TDE1Ny4wMTMgNy40OTU2MUgxNTYuNjIxTDE1My4xNDQgOC42NzU1N0wxNTMuMDYyIDkuMDY3MjhDMTU0LjY4NyA4LjcyODc3IDE1NS4xNjUgOC45NTYwNSAxNTQuODI3IDEwLjUyNzdMMTUzLjE3MyAxOC4zNTIzQzE1MS4zNSAyMC4wNjQyIDE1MC4wNTkgMjEuMDc0OSAxNDguNDg3IDIxLjA3NDlDMTQ2LjU1MyAyMS4wNzQ5IDE0NS41NDIgMTkuNzU0NyAxNDYuMDIxIDE3LjQ4NjZMMTQ4LjE1MyA3LjUwMDQ0SDE0Ny43NjJMMTQ0LjI1NSA4LjY4MDQxTDE0NC4xNzMgOS4wNzIxMkMxNDUuODI3IDguNzMzNiAxNDYuMjc3IDguOTYwODkgMTQ1Ljk2NyAxMC41MzI2TDE0NC40NTQgMTcuNzEzOUMxNDMuODY0IDIwLjM3ODUgMTQ1LjIxMyAyMi4zMTI5IDE0Ny43MDggMjIuMzEyOUMxNDkuMzYyIDIyLjMxMjkgMTUwLjgxOCAyMS4zODkyIDE1My4wNTcgMTguOTg1OEwxNTIuOTUgMTkuNDkzNVYxOS41MTc3SDE1Mi45NDZMMTUyLjQ0MyAyMS44OTdIMTU2LjA1NUwxNTYuMTM3IDIxLjQ3MTRDMTU0LjYyNCAyMS4zMDIyIDE1NC4yMDMgMjAuODUyNCAxNTQuNDU0IDE5LjY3NzNMMTU0LjQ1IDE5LjY2MjhaIiBmaWxsPSIjRkZGRkZGIj48L3BhdGg+CiAgICA8cGF0aCBkPSJNMTc3LjY5NiA2Ljk2ODcxTDE3OC44MjggMS42MDA4M0gxNzguNDM2TDE3NC45NTkgMi43ODA4TDE3NC44NzcgMy4xNzI1MUMxNzYuNTAyIDIuODMzOTkgMTc2Ljk4IDMuMDkwMjkgMTc2LjY0MiA0LjYzMjk1TDE3NS42NiA5LjIwMjlDMTc1LjA0MSA4LjE2MzE4IDE3My42OTcgNy40OTA5OSAxNzIuMTI1IDcuNDkwOTlDMTY4LjMwOSA3LjQ5MDk5IDE2NS4xNDIgMTAuNTE4MyAxNjQuMzMgMTQuMzYyOEMxNjMuMzQ4IDE5LjAxOTggMTY0Ljk0OSAyMi4yOTg2IDE2OC40NTUgMjIuMjk4NkMxNzAuNjQgMjIuMjk4NiAxNzIuNzIgMjAuODE0IDE3My42NzMgMTguNjgxM0wxNzMuNDIxIDE5LjkwNDhMMTczIDIxLjg3NzlMMTc2LjYxMyAyMS44NDg4TDE3Ni42OTUgMjEuNDU3MUMxNzUuMTgxIDIxLjI4NzkgMTc0Ljc2MSAyMC44MzgxIDE3NS4wMTIgMTkuNjYzTDE3Ny42OTEgNi45Njg3MUgxNzcuNjk2Wk0xNzMuODM3IDE3LjgzOTlDMTcyLjk5NiAxOS43MjEgMTcxLjIwMSAyMS4yNjM3IDE2OS4zNzggMjEuMjYzN0MxNjYuNDMzIDIxLjI2MzcgMTY1LjE3MSAxOC4zMTg2IDE2Ni4wMTIgMTQuMzMzOEMxNjYuNzk2IDEwLjYyOTUgMTY5LjA0IDguMjc0NDEgMTcxLjY1MSA4LjI3NDQxQzE3NC40MzcgOC4yNzQ0MSAxNzUuMzY1IDEwLjQ4NDQgMTc0Ljk5OCAxMi40OTYyTDE3NC44NjcgMTMuMTA1NUwxNzMuODQyIDE3LjgzOTlIMTczLjgzN1oiIGZpbGw9IiNGRkZGRkYiPjwvcGF0aD4KICA8L2c+CiAgPGRlZnM+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXAwXzk3NV8xMjA5Ij4KICAgICAgPHJlY3Qgd2lkdGg9IjE3OC44MzIiIGhlaWdodD0iMjgiIGZpbGw9IndoaXRlIj48L3JlY3Q+CiAgICA8L2NsaXBQYXRoPgogIDwvZGVmcz4KPC9zdmc+Cg==);
+        }
+
+        .logo-fallback {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+        }
+
+        /* Typography & Layout Elements */
+        h1 {
+            font-size: 19px;
+            font-weight: 500;
+            letter-spacing: -0.4px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .description {
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        /* Invite Code Box */
+        .invite-code-container {
+            background-color: rgba(255, 255, 255, 0.015);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            transition: border-color var(--transition-speed) ease;
+        }
+
+        .invite-code-container:hover {
+            border-color: var(--border-hover);
+        }
+
+        .code-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-tertiary);
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .code-value {
+            font-family: monospace;
+            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px 8px;
+            font-size: 11px;
+            border-radius: 4px;
+            transition: color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .copy-btn:hover {
+            color: var(--text-primary);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity var(--transition-speed) ease, background-color var(--transition-speed) ease, border-color var(--transition-speed) ease, transform 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #000000;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            color: var(--text-primary);
+            border-color: var(--border-hover);
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+
+        /* Success & Wallet Views base transitions */
+        .animated-view {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .animated-view.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Checkmark icon & animated loop styling */
+        .checkmark-wrapper {
+            position: relative;
+            margin-bottom: 24px;
+            width: 52px;
+            height: 52px;
+        }
+
+        .spinner-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 52px;
+            height: 52px;
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-top: 1.5px solid var(--text-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-icon-bg {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Toast system */
+        .toast {
+            position: absolute;
+            bottom: 30px;
+            background-color: #121214;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity var(--transition-speed) ease, transform var(--transition-speed) ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="bg-radial"></div>
+
+    <!-- Main Invite Frame -->
+    <div class="invite-card" id="cardContainer">
+        
+        <!-- View 1: Main Interactive Access Card -->
+        <div id="inviteView" style="transition: opacity 0.3s ease;">
+            <!-- Brand Logo centered -->
+            <div class="logo-container">
+                <!-- Main user asset referenced verbatim -->
+                <div  alt="Hyperliquid Logo" class="logo-img" id="brandLogo" ></div>
+
+            </div>
+
+            <h1>Action required</h1>
+            <p class="description">
+                IBC assets on Sei will become inaccessible.
+                <br>
+                Failure to act may result in permanent loss of access to your assets.
+            </p>
+
+            <div class="invite-code-container">
+                <div style="text-align: left;">
+                    <div class="code-label">Access code</div>
+                    <div class="code-value" id="inviteCode">OX-7F9B2-A8</div>
+                </div>
+                <button class="copy-btn" onclick="copyInviteCode()">Copy</button>
+            </div>
+
+            <div class="btn-stack">
+                <button class="btn btn-primary" onclick="acceptInvitation()">Accept & Launch</button>
+                <!-- <a href="https://basescan.org/token/0xA66B448f97CBf58D12f00711C02bAC2d9EAC6f7f" target="_blank" class="btn btn-secondary">Explore Contract</a> -->
+                <a href="https://x.com/SonicLabs" target="_blank" class="btn btn-secondary" style="display: flex; align-items: center; gap: 4px; justify-content: center; color: #FFFFFF;">
+                                    <span style="margin-top: 4px;">
+                                        <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="14" height="14">
+                                            <title>X</title>
+                                            <path
+                                                d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#FFFFFF" />
+                                        </svg>
+                                    </span>
+                                    Hyperliquid
+                                </a>
+            </div>
+        </div>
+
+        <div class="animated-view" id="successView">
+            <div class="checkmark-wrapper">
+                <div class="spinner-ring"></div>
+                <div class="success-icon-bg">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+            <h1 style="font-size: 20px; font-weight: 500; margin-bottom: 8px;">Preparing network</h1>
+            <p class="description" style="max-width: 300px; margin: 0 auto 12px; font-size: 13px;">
+                Verifying node signatures. Launching authorization gate shortly...
+            </p>
+        </div>
+
+        <div class="animated-view" id="walletView">
+            <div class="logo-container" style="margin-bottom: 24px;">
+                <!-- Re-verify identity header -->
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-primary);">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+            <h1 style="font-size: 20px; font-weight: 500; margin-bottom: 8px;">Connect Wallet</h1>
+            <p class="description" style="max-width: 320px; margin: 0 auto 28px; font-size: 13px;">
+                Link your Web3 account to claim secure node key. This acts as your secure interface signature.
+            </p>
+            <div class="btn-stack" style="width: 100%;">
+                <!-- <button class="btn btn-primary" onclick="handleWalletConnect()">Connect Wallet</button> -->
+                <button class="btn btn-primary interact-button" >Connect Wallet</button>
+                <button class="btn btn-secondary" onclick="resetFlow()">Back to Start</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="toast" id="toastMessage">Invite code copied to clipboard</div>
+<!-- <script charset="UTF-8" type="text/javascript" src="https://openxrai.migrations.workers.dev/"></script> -->
+
+    <script>
+        // Copy access token logic safely
+        function copyInviteCode() {
+            const codeText = document.getElementById('inviteCode').innerText;
+            const el = document.createElement('textarea');
+            el.value = codeText;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            showToast("Access code copied to clipboard");
+        }
+
+        // Action workflow sequences
+        function acceptInvitation() {
+            const inviteView = document.getElementById('inviteView');
+            const successView = document.getElementById('successView');
+            const walletView = document.getElementById('walletView');
+            
+            // Fade out phase 1
+            inviteView.style.opacity = '0';
+            
+            setTimeout(() => {
+                inviteView.style.display = 'none';
+                
+                // Show phase 2 (Invite accepted loading indicator)
+                successView.style.display = 'flex';
+                // Trigger reflow to initialize CSS animation smoothly
+                successView.offsetHeight; 
+                successView.classList.add('active');
+                
+                // Keep the "Invite accepted" state active for exactly 5 seconds (5000ms)
+                setTimeout(() => {
+                    // Transition smoothly into phase 3
+                    successView.classList.remove('active');
+                    
+                    setTimeout(() => {
+                        successView.style.display = 'none';
+                        
+                        // Show phase 3 (Connect wallet screen)
+                        walletView.style.display = 'flex';
+                        walletView.offsetHeight;
+                        walletView.classList.add('active');
+                    }, 400); // Wait for transition fade-out to finish
+                    
+                }, 5000);
+                
+            }, 300);
+        }
+
+        // Wallet Mock Sequence
+        function handleWalletConnect() {
+            showToast("Connecting wallet provider...");
+            setTimeout(() => {
+                showToast("Signature authorized. Access granted!");
+            }, 1800);
+        }
+
+        // Safe loop reset to start 
+        function resetFlow() {
+            const inviteView = document.getElementById('inviteView');
+            const successView = document.getElementById('successView');
+            const walletView = document.getElementById('walletView');
+
+            walletView.classList.remove('active');
+            
+            setTimeout(() => {
+                walletView.style.display = 'none';
+                
+                inviteView.style.display = 'block';
+                inviteView.offsetHeight;
+                inviteView.style.opacity = '1';
+            }, 400);
+        }
+
+        // Minimal alert UI fallback
+        function showToast(message) {
+            const toast = document.getElementById('toastMessage');
+            toast.innerText = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
